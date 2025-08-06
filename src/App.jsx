@@ -51,13 +51,27 @@ function App() {
     });
   }
 
+  function handleDeleteProject(projectId) {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        projects: prevState.projects.filter(
+          (project) => project.id !== projectId
+        ),
+        selectedProjectId: undefined,
+      };
+    });
+  }
+
   console.log(projectState);
 
   let selectedProject = projectState.projects.find(
     (project) => project.id === projectState.selectedProjectId
   );
 
-  let content = <Selectedproject project={selectedProject} />;
+  let content = (
+    <Selectedproject onDelete={handleDeleteProject} project={selectedProject} />
+  );
 
   if (projectState.selectedProjectId === null) {
     content = (
@@ -66,19 +80,19 @@ function App() {
   } else if (projectState.selectedProjectId === undefined) {
     content = <NoProjectSelected onStartAddProject={handleStartAddProject} />;
   }
-    return (
-      <>
-        <main className="h-screen my-8 flex gap-8">
-          <ProjectSidebar
-            onSelectProject={handleSelectProject}
-            onStartAddProject={handleStartAddProject}
-            projects={projectState.projects}
-          />
-          {/* <NewProject /> */}
-          {content}
-        </main>
-      </>
-    );
+  return (
+    <>
+      <main className="h-screen my-8 flex gap-8">
+        <ProjectSidebar
+          onSelectProject={handleSelectProject}
+          onStartAddProject={handleStartAddProject}
+          projects={projectState.projects}
+        />
+        {/* <NewProject /> */}
+        {content}
+      </main>
+    </>
+  );
 }
 
 export default App;
