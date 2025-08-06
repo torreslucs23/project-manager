@@ -25,7 +25,7 @@ export default function NewProject({ onAdd, onCancel }) {
 
     onAdd({
       title: enteredTitle,
-      descriptiion: enteredDescription,
+      description: enteredDescription,
       dueDate: enteredDueDate,
     });
   }

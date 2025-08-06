@@ -2,11 +2,21 @@ import NewProject from "./components/NewProject";
 import NoProjectSelected from "./components/NoProjectSelected";
 import ProjectSidebar from "./components/ProjectSidebar";
 import { useState } from "react";
+import Selectedproject from "./components/SelectedProject";
 function App() {
   const [projectState, setProjectState] = useState({
     selectedProjectId: undefined,
     projects: [],
   });
+
+  function handleSelectProject(projectId) {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: projectId,
+      };
+    });
+  }
 
   function handleAddProject(projectData) {
     setProjectState((prevState) => {
@@ -43,25 +53,32 @@ function App() {
 
   console.log(projectState);
 
-  let content;
+  let selectedProject = projectState.projects.find(
+    (project) => project.id === projectState.selectedProjectId
+  );
+
+  let content = <Selectedproject project={selectedProject} />;
 
   if (projectState.selectedProjectId === null) {
-    content = <NewProject onCancel={handleCancelAddProject} onAdd={handleAddProject} />;
+    content = (
+      <NewProject onCancel={handleCancelAddProject} onAdd={handleAddProject} />
+    );
   } else if (projectState.selectedProjectId === undefined) {
     content = <NoProjectSelected onStartAddProject={handleStartAddProject} />;
   }
-  return (
-    <>
-      <main className="h-screen my-8 flex gap-8">
-        <ProjectSidebar
-          onStartAddProject={handleStartAddProject}
-          projects={projectState.projects}
-        />
-        {/* <NewProject /> */}
-        {content}
-      </main>
-    </>
-  );
+    return (
+      <>
+        <main className="h-screen my-8 flex gap-8">
+          <ProjectSidebar
+            onSelectProject={handleSelectProject}
+            onStartAddProject={handleStartAddProject}
+            projects={projectState.projects}
+          />
+          {/* <NewProject /> */}
+          {content}
+        </main>
+      </>
+    );
 }
 
 export default App;
