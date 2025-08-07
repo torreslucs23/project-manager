@@ -27,7 +27,18 @@ function App() {
     });
   }
 
-  function deleteTask() {}
+  function deleteTask(taskId) {
+    console.log("aquio");
+    
+     setProjectState((prevState) => {
+      return {
+        ...prevState,
+        tasks: prevState.tasks.filter(
+          (task) => task.id !== taskId
+        ),
+      };
+    });
+  }
 
   function handleSelectProject(projectId) {
     setProjectState((prevState) => {
@@ -112,6 +123,7 @@ function App() {
     <>
       <main className="h-screen my-8 flex gap-8">
         <ProjectSidebar
+          selectedProjectId={projectState.selectedProjectId}
           onSelectProject={handleSelectProject}
           onStartAddProject={handleStartAddProject}
           projects={projectState.projects}
